@@ -29,6 +29,7 @@ button,a{font:inherit;touch-action:manipulation}
 .apps.one{grid-template-columns:1fr}
 .apps a{display:flex;align-items:center;justify-content:center;min-height:50px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}
 .apps a:active{background:var(--line)}
+#ios a{border:0;color:#fff}#ios .g{background:#1a66d2}#ios .h{background:#5f259f}#ios .t{background:#00baf2;color:#00235a}#ios a:active{opacity:.8}
 h2{font-size:18px;margin:30px 0 12px}
 .qr{display:block;width:100%;height:auto;border-radius:20px;background:#fff;image-rendering:pixelated}
 .save{display:inline-block;padding:13px 0;color:var(--link);font-weight:600}
@@ -42,7 +43,7 @@ h2{font-size:18px;margin:30px 0 12px}
 <span id="u">risikumarmail-1@oksbi</span>
 <button id="c" type="button">Copy UPI ID</button>
 <p id="m" role="status">Then paste it in your UPI app to pay.</p>
-<div class="apps" id="ios" hidden><a href="gpay://">Google Pay</a><a href="phonepe://">PhonePe</a><a href="paytmmp://">Paytm</a></div>
+<div class="apps" id="ios" hidden><a class="g" href="gpay://">Google Pay</a><a class="h" href="phonepe://">PhonePe</a><a class="t" href="paytmmp://">Paytm</a></div>
 <div class="apps one" id="any"><a href="upi://pay?pa=risikumarmail-1@oksbi&amp;pn=Risikumar%20K&amp;cu=INR">Open UPI app</a></div>
 </section>
 <h2>Or scan from another phone</h2>
@@ -52,6 +53,10 @@ h2{font-size:18px;margin:30px 0 12px}
 </main><script>
 var $=function(i){return document.getElementById(i)},n=navigator,t;
 if(/iPhone|iPad|iPod/.test(n.userAgent)||(/Mac/.test(n.userAgent)&&n.maxTouchPoints>1)){$('any').hidden=true;$('ios').hidden=false}
+function quick(){var r=document.createRange(),s=getSelection();r.selectNodeContents($('u'));s.removeAllRanges();s.addRange(r);
+var ok=false;try{ok=document.execCommand('copy')}catch(e){}s.removeAllRanges();
+if(ok)$('m').textContent='UPI ID copied. Choose pay to UPI ID in the app, and paste.'}
+document.querySelectorAll('#ios a').forEach(function(a){a.addEventListener('click',quick)});
 $('c').onclick=async function(){var ok=false;
 try{await n.clipboard.writeText($('u').textContent);ok=true}catch(e){
 var r=document.createRange();r.selectNodeContents($('u'));var s=getSelection();s.removeAllRanges();s.addRange(r);
