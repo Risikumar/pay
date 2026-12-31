@@ -57,8 +57,7 @@ h2{font-size:18px;margin:30px 0 12px}
 var $=function(i){return document.getElementById(i)},n=navigator,t;
 if(/iPhone|iPad|iPod/.test(n.userAgent)||(/Mac/.test(n.userAgent)&&n.maxTouchPoints>1)){$('any').hidden=true;$('ios').hidden=false;$('m').textContent='Tapping an app copies the UPI ID. Paste it there to pay.'}
 function quick(){var r=document.createRange(),s=getSelection();r.selectNodeContents($('u'));s.removeAllRanges();s.addRange(r);
-var ok=false;try{ok=document.execCommand('copy')}catch(e){}s.removeAllRanges();
-if(ok)$('m').textContent='UPI ID copied. Choose pay to UPI ID in the app, and paste.'}
+try{document.execCommand('copy')}catch(e){}s.removeAllRanges()}
 document.querySelectorAll('#ios a').forEach(function(a){a.addEventListener('click',quick)});
 $('c').onclick=async function(){var ok=false;
 try{await n.clipboard.writeText($('u').textContent);ok=true}catch(e){
