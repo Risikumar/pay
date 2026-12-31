@@ -24,6 +24,7 @@ button,a{font:inherit;touch-action:manipulation}
 #c:active{background:#e09f16}
 #c.ok{background:#1c7a4c;color:#fff}
 :focus-visible{outline:3px solid var(--link);outline-offset:3px}
+#m:empty{display:none}
 #m{margin:12px 0 0;font-size:15px;color:var(--soft)}
 .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 hr{border:0;border-top:1px solid var(--line);margin:18px 0}
@@ -55,7 +56,7 @@ h2{font-size:18px;margin:30px 0 12px}
 <p class="chk">Before you pay, check that your app shows the name Risikumar K.</p>
 </main><script>
 var $=function(i){return document.getElementById(i)},n=navigator,t;
-if(/iPhone|iPad|iPod/.test(n.userAgent)||(/Mac/.test(n.userAgent)&&n.maxTouchPoints>1)){$('any').hidden=true;$('ios').hidden=false;$('m').textContent='Tapping an app copies the UPI ID. Paste it there to pay.'}
+if(/iPhone|iPad|iPod/.test(n.userAgent)||(/Mac/.test(n.userAgent)&&n.maxTouchPoints>1)){$('any').hidden=true;$('ios').hidden=false;$('m').textContent=''}
 function quick(){var r=document.createRange(),s=getSelection();r.selectNodeContents($('u'));s.removeAllRanges();s.addRange(r);
 try{document.execCommand('copy')}catch(e){}s.removeAllRanges()}
 document.querySelectorAll('#ios a').forEach(function(a){a.addEventListener('click',quick)});
@@ -64,6 +65,6 @@ try{await n.clipboard.writeText($('u').textContent);ok=true}catch(e){
 var r=document.createRange();r.selectNodeContents($('u'));var s=getSelection();s.removeAllRanges();s.addRange(r);
 try{ok=document.execCommand('copy')}catch(e){}if(ok)s.removeAllRanges()}
 $('c').textContent=ok?'Copied':'Copy UPI ID';$('c').className=ok?'ok':'';
-$('m').textContent=ok?'Now open your UPI app, choose pay to UPI ID, and paste.':'Couldn\u2019t copy. Press and hold the UPI ID above instead.';
+if(!ok)$('m').textContent='Couldn\u2019t copy. Press and hold the UPI ID above instead.';
 clearTimeout(t);t=setTimeout(function(){$('c').textContent='Copy UPI ID';$('c').className=''},4000)};
 </script></body></html>
